@@ -37,6 +37,11 @@ for (const folder of ["css", "js", "images"]) {
 
 const publicFiles = [
     "index.html",
+    "blog.html",
+    "premium-website-design.html",
+    "why-packaging-design-matters.html",
+    "social-media-design-for-brands.html",
+    "logo-redesign-guide.html",
     "about.html",
     "services.html",
     "portfolio.html",
@@ -60,6 +65,10 @@ for (const file of publicFiles) {
         res.sendFile(path.join(ROOT, file));
     });
 }
+
+app.get("/blog", (req, res) => {
+    res.redirect(302, "/blog.html");
+});
 
 const { checkDatabase } = require("./backend/database");
 
@@ -107,6 +116,7 @@ app.get("/api/health/database", async (req, res) => {
         databaseHealthCache.status === "healthy" ? 200 : 503
     ).json(databaseHealthCache);
 });
+
 
 app.use("/api", (req, res) => {
     res.status(404).json({ error: "Not found" });
