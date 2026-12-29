@@ -44,12 +44,7 @@ const publicFiles = [
     "logo-redesign-guide.html",
     "about.html",
     "services.html",
-    "brand-strategy.html",
-    "creative-design.html",
     "digital-marketing.html",
-    "web-development.html",
-    "ecommerce.html",
-    "content-creative.html",
     "portfolio.html",
     "contact.html",
     "branding-agency-delhi-ncr.html",
@@ -59,13 +54,37 @@ const publicFiles = [
     "favicon.ico",
     "robots.txt",
     "sitemap.xml",
-    "llms.txt"
+    "llms.txt",
+    "brand-management.html",
+    "creative-production.html",
+    "ai-automation.html"
 ];
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(ROOT, "index.html"));
 });
 
+
+// Legacy service URL redirects
+app.get("/brand-strategy.html", (req, res) => {
+    res.redirect(301, "/brand-management.html");
+});
+
+app.get("/creative-design.html", (req, res) => {
+    res.redirect(301, "/brand-management.html");
+});
+
+app.get("/content-creative.html", (req, res) => {
+    res.redirect(301, "/creative-production.html");
+});
+
+app.get("/web-development.html", (req, res) => {
+    res.redirect(301, "/brand-management.html");
+});
+
+app.get("/ecommerce.html", (req, res) => {
+    res.redirect(301, "/services.html");
+});
 for (const file of publicFiles) {
     app.get("/" + file, (req, res) => {
         res.sendFile(path.join(ROOT, file));
