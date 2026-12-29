@@ -47,16 +47,105 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=12">
   <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+  <link rel="stylesheet" href="css/header.css?v=3">
 </head>
 <body>
   <!-- Header -->
-  <header>
+  <header class="hx-header">
     <a href="index.html" class="logo">
       <img src="images/logo/haerox-logo.jpg" alt="HAEROX Logo">
     </a>
     <nav class="nav-links">
       <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
+      <div class="hx-services">
+  <div class="hx-service-trigger">
+    <a href="services.html">Services</a>
+    <button type="button" class="hx-service-toggle"
+      aria-label="Toggle Services menu"
+      aria-expanded="false"
+      aria-controls="hx-services-menu">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="hx-mega" id="hx-services-menu" hidden>
+  <div class="hx-categories">
+    <button type="button" class="hx-category" data-service="0" aria-controls="hx-panel-0" aria-expanded="false">
+  Brand Strategy<span aria-hidden="true">&#8250;</span>
+</button>
+    <button type="button" class="hx-category" data-service="1" aria-controls="hx-panel-1" aria-expanded="false">
+  Creative Design<span aria-hidden="true">&#8250;</span>
+</button>
+    <button type="button" class="hx-category" data-service="2" aria-controls="hx-panel-2" aria-expanded="false">
+  Digital Marketing<span aria-hidden="true">&#8250;</span>
+</button>
+    <button type="button" class="hx-category" data-service="3" aria-controls="hx-panel-3" aria-expanded="false">
+  Web Development<span aria-hidden="true">&#8250;</span>
+</button>
+    <button type="button" class="hx-category" data-service="4" aria-controls="hx-panel-4" aria-expanded="false">
+  E-Commerce Solutions<span aria-hidden="true">&#8250;</span>
+</button>
+    <button type="button" class="hx-category" data-service="5" aria-controls="hx-panel-5" aria-expanded="false">
+  Content & Creative<span aria-hidden="true">&#8250;</span>
+</button>
+  </div>
+  <div class="hx-panels">
+    <div class="hx-panel" id="hx-panel-0" hidden>
+  <a class="hx-panel-title" href="services.html#brand-strategy">Brand Strategy</a>
+  <div class="hx-deliverables">
+    <span>Market Research</span>
+    <span>Brand Positioning</span>
+    <span>Tone of Voice</span>
+    <span>Competitor Analysis</span>
+  </div>
+</div>
+    <div class="hx-panel" id="hx-panel-1" hidden>
+  <a class="hx-panel-title" href="services.html#creative-design">Creative Design</a>
+  <div class="hx-deliverables">
+    <span>Logo Design</span>
+    <span>Visual Identity</span>
+    <span>Print & Packaging</span>
+    <span>Art Direction</span>
+  </div>
+</div>
+    <div class="hx-panel" id="hx-panel-2" hidden>
+  <a class="hx-panel-title" href="services.html#digital-marketing">Digital Marketing</a>
+  <div class="hx-deliverables">
+    <span>SEO & SEM</span>
+    <span>Social Media Strategy</span>
+    <span>Performance Ads</span>
+    <span>Email Marketing</span>
+  </div>
+</div>
+    <div class="hx-panel" id="hx-panel-3" hidden>
+  <a class="hx-panel-title" href="services.html#web-development">Web Development</a>
+  <div class="hx-deliverables">
+    <span>UI/UX Design</span>
+    <span>Frontend Development</span>
+    <span>Backend Architecture</span>
+    <span>Performance Optimization</span>
+  </div>
+</div>
+    <div class="hx-panel" id="hx-panel-4" hidden>
+  <a class="hx-panel-title" href="services.html#ecommerce">E-Commerce Solutions</a>
+  <div class="hx-deliverables">
+    <span>Store Setup</span>
+    <span>Custom Integration</span>
+    <span>Payment Gateways</span>
+    <span>Conversion Optimization</span>
+  </div>
+</div>
+    <div class="hx-panel" id="hx-panel-5" hidden>
+  <a class="hx-panel-title" href="services.html#content-creative">Content & Creative</a>
+  <div class="hx-deliverables">
+    <span>Copywriting</span>
+    <span>Video Production</span>
+    <span>Photography</span>
+    <span>Content Strategy</span>
+  </div>
+</div>
+  </div>
+</div>
+</div>
       <a href="portfolio.html">Portfolio</a>
       <a href="about.html">About</a>
       <a href="blog.html">Blog</a>
@@ -203,5 +292,6 @@
   </a>
 
   <script src="js/script.js?v=11"></script>
+  <script src="js/header.js?v=3"></script>
 </body>
 </html>
