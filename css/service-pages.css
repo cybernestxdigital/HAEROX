@@ -1,0 +1,233 @@
+/* HAEROX - Dedicated Service Pages */
+
+.hx-sp-section {
+    padding: clamp(64px, 8vw, 120px) 4vw;
+}
+
+.hx-sp-section .section-title {
+    overflow-wrap: break-word;
+    margin-bottom: 24px;
+}
+
+.hx-sp-kicker {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    opacity: .6;
+    margin-bottom: 24px;
+}
+
+.hx-sp-tagline {
+    max-width: 720px;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    line-height: 1.7;
+    margin-top: 28px;
+    opacity: .8;
+}
+
+.hx-sp-hero-action {
+    margin-top: 32px;
+}
+
+.hx-sp-intro,
+.hx-sp-faq-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 90px);
+    align-items: start;
+}
+
+.hx-sp-copy p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.hx-sp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+}
+
+.hx-sp-card,
+.hx-sp-benefit {
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid rgba(128,128,128,.28);
+    border-radius: 4px;
+    transition:
+        transform 220ms ease,
+        border-color 220ms ease;
+}
+
+.hx-sp-card:hover,
+.hx-sp-benefit:hover {
+    transform: translateY(-4px);
+    border-color: currentColor;
+}
+
+.hx-sp-number {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: .8rem;
+    letter-spacing: .08em;
+    opacity: .5;
+    margin-bottom: 28px;
+}
+
+.hx-sp-card h3,
+.hx-sp-step h3,
+.hx-sp-benefit h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.15rem, 2vw, 1.65rem);
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+.hx-sp-card p,
+.hx-sp-step p,
+.hx-sp-benefit p {
+    font-size: .98rem;
+    line-height: 1.85;
+    opacity: .8;
+}
+
+.hx-sp-dark {
+    background: #0a0a0a;
+    color: #fff;
+}
+
+.hx-sp-process {
+    margin-top: 48px;
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.hx-sp-step {
+    display: grid;
+    grid-template-columns: 64px minmax(0,1fr) minmax(0,1.4fr);
+    gap: 30px;
+    align-items: start;
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.hx-sp-step .hx-sp-number,
+.hx-sp-step h3 {
+    margin-bottom: 0;
+}
+
+.hx-sp-faq {
+    border-top: 1px solid rgba(128,128,128,.3);
+}
+
+.hx-sp-faq-item {
+    border-bottom: 1px solid rgba(128,128,128,.3);
+}
+
+.hx-sp-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.hx-sp-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.hx-sp-faq-item summary::after {
+    content: '+';
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.hx-sp-faq-item[open] summary::after {
+    content: '\2212';
+}
+
+.hx-sp-faq-item p {
+    padding: 0 28px 24px 0;
+    font-size: .98rem;
+    line-height: 1.85;
+    opacity: .8;
+}
+
+.hx-sp-faq-item summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+
+    .hx-sp-section {
+        padding: 64px 5vw;
+    }
+
+    .hx-sp-intro,
+    .hx-sp-faq-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hx-sp-step {
+        grid-template-columns: 36px minmax(0,1fr);
+        gap: 12px;
+        padding: 28px 0;
+    }
+
+    .hx-sp-step p {
+        grid-column: 2;
+    }
+
+    .hx-sp-grid {
+        margin-top: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hx-sp-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .hx-sp-card,
+    .hx-sp-benefit {
+        padding: 26px;
+    }
+
+    .hx-sp-number {
+        margin-bottom: 18px;
+    }
+
+    .hx-sp-section .section-title {
+        margin-bottom: 18px;
+    }
+
+    .hx-sp-tagline {
+        margin-top: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hx-sp-card,
+    .hx-sp-benefit {
+        transition: none;
+    }
+
+    .hx-sp-card:hover,
+    .hx-sp-benefit:hover {
+        transform: none;
+    }
+}

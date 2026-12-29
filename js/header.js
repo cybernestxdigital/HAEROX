@@ -3,39 +3,141 @@
     if (!header) return;
 
     const services = header.querySelector('.hx-services');
-    const trigger = header.querySelector('.hx-service-trigger');
+    const label = header.querySelector('.hx-service-label');
     const toggle = header.querySelector('.hx-service-toggle');
     const menu = header.querySelector('.hx-mega');
     const categories = [...header.querySelectorAll('.hx-category')];
     const panels = [...header.querySelectorAll('.hx-panel')];
     const nav = header.querySelector('.nav-links');
     const mobile = header.querySelector('.mobile-menu-btn');
+
     const desktop = window.matchMedia('(min-width: 901px)');
     const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    let timer;
+    let opened = false;
+    let selected = -1;
+    let closeTimer;
+    let frame;
+
+    const mobileBrand = document.createElement('div');
+    mobileBrand.className = 'hx-mobile-brand';
+
+    const logo = header.querySelector('.logo img');
+
+    if (logo) {
+        mobileBrand.appendChild(logo.cloneNode(true));
+    }
+
+    nav.prepend(mobileBrand);
+
+    function addNumber(element, number) {
+        const span = document.createElement('span');
+        span.className = 'hx-mobile-number';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = String(number).padStart(2, '0');
+        element.prepend(span);
+    }
+
+    function addArrow(element) {
+        const span = document.createElement('span');
+        span.className = 'hx-mobile-arrow';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = '\u2197';
+        element.appendChild(span);
+    }
+
+    let number = 0;
+
+    [...nav.children].forEach(element => {
+        if (element === services) {
+            addNumber(label, ++number);
+        } else if (element.matches('a:not(.nav-cta)')) {
+            addNumber(element, ++number);
+            addArrow(element);
+        } else if (element.matches('a.nav-cta')) {
+            addArrow(element);
+        }
+    });
+
+    const mobilePanels = panels.map((panel, index) => {
+        const copy = panel.cloneNode(true);
+        copy.className = 'hx-mobile-panel';
+        copy.id = 'hx-mobile-panel-' + index;
+        copy.hidden = true;
+        categories[index].after(copy);
+        return copy;
+    });
 
     function select(index) {
+        selected = index;
+
         categories.forEach((button, i) => {
-            button.classList.toggle('is-selected', i === index);
-            button.setAttribute('aria-expanded', String(i === index));
+            const active = i === index;
+
+            button.classList.toggle('is-selected', active);
+            button.setAttribute('aria-expanded', String(active));
+            button.setAttribute(
+                'aria-controls',
+                desktop.matches
+                    ? 'hx-panel-' + i
+                    : 'hx-mobile-panel-' + i
+            );
         });
 
         panels.forEach((panel, i) => {
-            panel.hidden = i !== index;
+            panel.hidden = !desktop.matches || i !== index;
+        });
+
+        mobilePanels.forEach((panel, i) => {
+            panel.hidden = desktop.matches || i !== index;
         });
     }
 
-    function open() {
-        clearTimeout(timer);
-        menu.hidden = false;
-        toggle.setAttribute('aria-expanded', 'true');
+    function syncExpanded(value) {
+        label.setAttribute('aria-expanded', String(value));
+        toggle.setAttribute('aria-expanded', String(value));
     }
 
-    function close() {
-        clearTimeout(timer);
-        menu.hidden = true;
-        toggle.setAttribute('aria-expanded', 'false');
+    function open() {
+        clearTimeout(closeTimer);
+        cancelAnimationFrame(frame);
+
+        select(desktop.matches ? 0 : -1);
+
+        opened = true;
+        menu.hidden = false;
+        menu.inert = false;
+        syncExpanded(true);
+
+        void menu.offsetWidth;
+
+        frame = requestAnimationFrame(() => {
+            if (opened) menu.classList.add('is-open');
+        });
+    }
+
+    function close(immediate = false) {
+        clearTimeout(closeTimer);
+        cancelAnimationFrame(frame);
+
+        opened = false;
+        menu.classList.remove('is-open');
+        menu.inert = true;
+        syncExpanded(false);
+
+        if (immediate || reducedMotion.matches) {
+            menu.hidden = true;
+        } else {
+            closeTimer = setTimeout(() => {
+                if (!opened) menu.hidden = true;
+            }, 230);
+        }
+    }
+
+    function toggleMenu(event) {
+        event.preventDefault();
+        opened ? close() : open();
     }
 
     function closeMobile() {
@@ -47,32 +149,13 @@
         document.body.style.overflow = '';
     }
 
-    select(0);
+    select(desktop.matches ? 0 : -1);
+    close(true);
 
-    trigger.addEventListener('pointerenter', () => {
-        if (desktop.matches && hover.matches) open();
-    });
-
-    services.addEventListener('pointerenter', () => {
-        clearTimeout(timer);
-    });
-
-    menu.addEventListener('pointerenter', () => {
-        clearTimeout(timer);
-    });
-
-    services.addEventListener('pointerleave', () => {
-        if (desktop.matches && hover.matches) {
-            timer = setTimeout(close, 220);
-        }
-    });
-
-    toggle.addEventListener('click', () => {
-        menu.hidden ? open() : close();
-    });
+    label.addEventListener('click', toggleMenu);
+    toggle.addEventListener('click', toggleMenu);
 
     categories.forEach((button, index) => {
-
         button.addEventListener('pointerenter', () => {
             if (desktop.matches && hover.matches) {
                 select(index);
@@ -80,20 +163,26 @@
         });
 
         button.addEventListener('click', () => {
-            select(index);
+            if (desktop.matches) {
+                select(index);
+            } else {
+                select(selected === index ? -1 : index);
+            }
         });
     });
 
     document.addEventListener('click', event => {
-        if (!services.contains(event.target)) close();
+        if (opened && !services.contains(event.target)) {
+            close();
+        }
     });
 
     document.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
 
-        if (!menu.hidden) {
+        if (opened) {
             close();
-            toggle.focus();
+            label.focus();
         } else if (nav.classList.contains('active')) {
             closeMobile();
             mobile.focus();
@@ -101,7 +190,7 @@
     });
 
     services.addEventListener('focusout', event => {
-        if (!menu.hidden && event.relatedTarget &&
+        if (opened && event.relatedTarget &&
             !services.contains(event.relatedTarget)) {
             close();
         }
@@ -109,7 +198,7 @@
 
     nav.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
-            close();
+            close(true);
             closeMobile();
         });
     });
@@ -118,17 +207,17 @@
 
     mobile.addEventListener('click', () => {
         requestAnimationFrame(() => {
-            mobile.setAttribute(
-                'aria-expanded',
-                String(nav.classList.contains('active'))
-            );
+            const active = nav.classList.contains('active');
 
-            if (!nav.classList.contains('active')) close();
+            mobile.setAttribute('aria-expanded', String(active));
+
+            if (!active) close(true);
         });
     });
 
     desktop.addEventListener('change', () => {
-        close();
+        close(true);
         closeMobile();
+        select(desktop.matches ? 0 : -1);
     });
 })();
