@@ -61,6 +61,53 @@ for (const file of publicFiles) {
     });
 }
 
+const { checkDatabase } = require("./backend/database");
+
+let databaseHealthCache = null;
+let databaseHealthExpires = 0;
+let databaseHealthPending = null;
+
+app.get("/api/health/database", async (req, res) => {
+    res.set("Cache-Control", "no-store");
+
+    if (Date.now() >= databaseHealthExpires) {
+        if (!databaseHealthPending) {
+            databaseHealthPending = (async () => {
+                try {
+                    const result = await checkDatabase();
+
+                    databaseHealthCache = {
+                        project: "HAEROX",
+                        status: result.schemaReady
+                            ? "healthy"
+                            : "degraded",
+                        database: result
+                    };
+                } catch (error) {
+                    console.error(
+                        "Database health check failed:",
+                        error.code || "DB_ERROR"
+                    );
+
+                    databaseHealthCache = {
+                        project: "HAEROX",
+                        status: "unavailable"
+                    };
+                } finally {
+                    databaseHealthExpires = Date.now() + 30000;
+                    databaseHealthPending = null;
+                }
+            })();
+        }
+
+        await databaseHealthPending;
+    }
+
+    res.status(
+        databaseHealthCache.status === "healthy" ? 200 : 503
+    ).json(databaseHealthCache);
+});
+
 app.use("/api", (req, res) => {
     res.status(404).json({ error: "Not found" });
 });
