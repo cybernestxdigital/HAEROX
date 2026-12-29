@@ -13,3 +13,10 @@
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 ErrorDocument 404 /404.html
+
+# HAEROX legacy service redirects
+RedirectMatch 301 ^/brand-strategy\.html$ https://haerox.com/brand-management.html
+RedirectMatch 301 ^/creative-design\.html$ https://haerox.com/brand-management.html
+RedirectMatch 301 ^/content-creative\.html$ https://haerox.com/creative-production.html
+RedirectMatch 301 ^/web-development\.html$ https://haerox.com/brand-management.html
+RedirectMatch 301 ^/ecommerce\.html$ https://haerox.com/services.html

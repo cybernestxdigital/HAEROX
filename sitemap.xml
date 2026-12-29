@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://haerox.com/</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://haerox.com/services.html</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://haerox.com/portfolio.html</loc>
@@ -57,27 +57,19 @@
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://haerox.com/brand-strategy.html</loc>
-    <lastmod>2026-12-29</lastmod>
-  </url>
-  <url>
-    <loc>https://haerox.com/creative-design.html</loc>
-    <lastmod>2026-12-29</lastmod>
-  </url>
-  <url>
     <loc>https://haerox.com/digital-marketing.html</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://haerox.com/web-development.html</loc>
+    <loc>https://haerox.com/brand-management.html</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://haerox.com/ecommerce.html</loc>
+    <loc>https://haerox.com/creative-production.html</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://haerox.com/content-creative.html</loc>
+    <loc>https://haerox.com/ai-automation.html</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
