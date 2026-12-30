@@ -1,0 +1,334 @@
+/* HAEROX - Site Enhancements */
+
+/* Remove desktop Services chevron.
+   Keep mobile accordion controls functional. */
+
+@media (min-width: 901px) {
+    .hx-header .hx-service-toggle {
+        display: none !important;
+    }
+
+    .hx-header .hx-service-trigger {
+        gap: 0;
+    }
+
+    .hx-header .hx-service-label {
+        cursor: pointer;
+    }
+}
+
+/* Circular scroll progress */
+
+#hx-scroll-progress {
+    position: fixed;
+    right: 24px;
+    bottom: 104px;
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #101010;
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(0,0,0,.22);
+    cursor: pointer;
+    z-index: 900;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity .25s ease,
+                transform .25s ease,
+                visibility .25s;
+}
+
+#hx-scroll-progress.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#hx-scroll-progress svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#hx-scroll-progress .hx-progress-track {
+    fill: none;
+    stroke: #444444;
+    stroke-width: 2;
+}
+
+#hx-scroll-progress .hx-progress-ring {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dashoffset .12s linear;
+}
+
+#hx-scroll-progress .hx-progress-arrow {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#hx-scroll-progress:focus-visible {
+    outline: 2px solid #777;
+    outline-offset: 4px;
+}
+
+html.hx-loading #hx-scroll-progress,
+body.hx-menu-visible #hx-scroll-progress {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body:has(.lightbox.open) #hx-scroll-progress {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Tablet and mobile layout refinement */
+
+@media (max-width: 900px) {
+
+    .hero .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .hero .hero-content h1.huge-text {
+        font-size: clamp(1.8rem, 8vw, 4.5rem);
+        line-height: 1.04;
+        letter-spacing: -.045em;
+        font-weight: 800;
+    }
+
+    .hero-bg-framed {
+        width: 100%;
+        height: clamp(220px, 65vw, 440px);
+        min-height: 0;
+        margin-top: 0;
+    }
+
+    .hx-header .nav-links {
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .contact-grid,
+    .service-detail-grid,
+    .culture-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .container,
+    .grid > *,
+    .portfolio-grid > *,
+    .footer-top > *,
+    .hx-sp-grid > *,
+    .contact-grid > *,
+    .service-detail-grid > * {
+        min-width: 0;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .hero {
+        padding-top: calc(var(--nav-height) + 30px);
+        padding-bottom: 36px;
+    }
+
+    .hero-content h1 {
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-content p {
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-btns {
+        gap: 12px;
+    }
+
+    .hero-btns .btn {
+        min-height: 46px;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .huge-text--sm {
+        font-size: clamp(1.8rem, 7.5vw, 3.5rem);
+        overflow-wrap: break-word;
+    }
+
+    .section-title {
+        font-size: clamp(1.8rem, 7vw, 3rem);
+        line-height: 1.12;
+        margin-bottom: 1.5rem;
+    }
+
+    .body-large {
+        font-size: clamp(1rem, 4vw, 1.25rem);
+        line-height: 1.65;
+    }
+
+    .service-item {
+        column-gap: 1rem;
+    }
+
+    .service-title,
+    .hx-expertise-title {
+        overflow-wrap: anywhere;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .portfolio-overlay {
+        padding: .9rem;
+    }
+
+    .portfolio-filters {
+        flex-wrap: wrap;
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1rem;
+    }
+
+    footer a,
+    .contact-info a {
+        overflow-wrap: anywhere;
+    }
+
+    .contact-grid input,
+    .contact-grid select,
+    .contact-grid textarea {
+        max-width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .contact-grid .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .faq-item summary {
+        gap: 12px;
+    }
+
+    .faq-item summary::after {
+        flex-shrink: 0;
+    }
+
+    .journal-article {
+        overflow-wrap: break-word;
+    }
+
+    #hx-scroll-progress {
+        right: 18px;
+        bottom: 82px;
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        width: 46px;
+        height: 46px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero-btns .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hx-impact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hx-sp-section {
+        padding-top: 42px;
+        padding-bottom: 42px;
+    }
+
+    .stats .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+
+    .footer-top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero .hero-content h1.huge-text {
+        font-size: clamp(1.65rem, 8.5vw, 2rem);
+    }
+
+    .hx-header .nav-links {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #hx-scroll-progress,
+    #hx-scroll-progress .hx-progress-ring {
+        transition: none;
+    }
+}
+
+/* Scroll progress - bottom left */
+#hx-scroll-progress {
+    left: 24px;
+    right: auto !important;
+    bottom: 24px !important;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (max-width: 768px) {
+    #hx-scroll-progress {
+        left: 18px;
+        bottom: 18px !important;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
