@@ -20,11 +20,25 @@
   <meta name="twitter:description" content="Read the HAEROX privacy policy — how we collect, use and protect your information.">
   <meta name="twitter:image" content="https://haerox.com/images/logo/haerox-logo.jpg">
   <!-- /SEO -->
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
-  <link rel="stylesheet" href="css/header.css?v=5">
+  <link rel="stylesheet" href="css/header.css?v=6">
+<link rel="stylesheet" href="css/preloader.css?v=1">
+<script src="js/preloader.js?v=1"></script>
+<link rel="stylesheet" href="css/site-enhancements.css?v=1">
+<script src="js/scroll-progress.js?v=1" defer></script>
 </head>
 <body>
+<div id="hx-preloader" aria-hidden="true">
+    <video id="hx-preloader-video"
+           autoplay muted playsinline
+           preload="auto"
+           disablepictureinpicture
+           disableremoteplayback
+           tabindex="-1">
+        <source src="images/loader/haerox-loader.mp4" type="video/mp4">
+    </video>
+</div>
   <!-- Header -->
   <header class="hx-header">
     <a href="index.html" class="logo">
@@ -105,7 +119,7 @@
       <a href="portfolio.html">Portfolio</a>
       <a href="about.html">About</a>
       <a href="blog.html">Blog</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn nav-cta">Let's Talk</a>
     </nav>
     <button class="mobile-menu-btn" aria-label="Toggle Menu">
       <span></span><span></span><span></span>

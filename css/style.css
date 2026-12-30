@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
 
 :root {
   /* Default dark theme */
@@ -9,7 +9,7 @@
   --border: #333333;
   --surface: #0a0a0a;
 
-  --font-heading: 'Space Grotesk', sans-serif;
+  --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-body: 'Inter', sans-serif;
 
   --nav-height: 80px;
@@ -1581,4 +1581,69 @@ select.form-control {
 @media (min-width: 901px) and (max-width: 1280px) {
     .nav-links { gap: 1.25rem; }
     .nav-cta { margin-left: .5rem; }
+}
+
+/* HAEROX PREMIUM TYPOGRAPHY */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.huge-text {
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+.section-title {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+}
+
+.hero .hero-content h1.huge-text {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(2rem, 5.2vw, 7rem);
+    letter-spacing: -0.05em;
+    line-height: 1.02;
+}
+
+.hero .hero-content h1.huge-text span {
+    font-weight: inherit;
+}
+
+.service-title,
+.hx-expertise-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.btn {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+body {
+    font-family: var(--font-body);
+}
+
+@media (max-width: 767px) {
+    .hero .hero-content h1.huge-text {
+        font-size: clamp(1.75rem, 7.5vw, 3.5rem);
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+    }
+
+    .section-title {
+        letter-spacing: -0.025em;
+    }
+
+    .huge-text {
+        letter-spacing: -0.035em;
+        overflow-wrap: break-word;
+    }
 }
