@@ -587,3 +587,18 @@
         animation: none !important;
     }
 }
+
+/* HAEROX refined navigation typography */
+
+.hx-header .nav-links > a:not(.nav-cta),
+.hx-header .hx-service-trigger {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: 0.025em;
+}
+
+.hx-header .nav-links > a.nav-cta {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
