@@ -1,0 +1,455 @@
+/* HAEROX - Premium About Page */
+
+.hx-about-premium {
+    --ap-dark: #0a0a0a;
+    --ap-light: #f5f4f1;
+    --ap-space: clamp(64px, 8vw, 116px);
+}
+
+.hx-about-premium section > .container {
+    width: 100%;
+    max-width: 1440px;
+    padding-left: clamp(24px, 6vw, 88px);
+    padding-right: clamp(24px, 6vw, 88px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hx-about-premium section .body-large {
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.8;
+    letter-spacing: -0.012em;
+}
+
+.hx-about-premium section .section-title {
+    font-size: clamp(2.1rem, 4vw, 3.75rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    text-transform: none;
+}
+
+.hx-about-premium section .service-kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+}
+
+/* 01 - Hero */
+
+.hx-about-premium .hx-ap-hero {
+    background: var(--ap-dark);
+    padding: calc(var(--nav-height, 80px) + 72px) 0 64px;
+}
+
+.hx-about-premium .hx-ap-hero .grid {
+    grid-template-columns: 1.35fr .65fr;
+    gap: clamp(32px, 6vw, 90px);
+}
+
+.hx-about-premium .hx-ap-hero h1.huge-text {
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 800;
+    line-height: .96;
+    letter-spacing: -.065em;
+}
+
+.hx-about-premium .hx-ap-hero .body-large {
+    max-width: 460px;
+    color: #bcbcbc;
+    margin-bottom: 0 !important;
+}
+
+.hx-about-premium .hx-ap-hero .service-kicker::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: currentColor;
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+/* 02 - Cinematic showcase */
+
+.hx-about-premium .hx-ap-showcase {
+    height: auto;
+    padding: 0 clamp(24px, 6vw, 88px) 28px !important;
+    background: var(--ap-dark);
+    border: none;
+}
+
+.hx-about-premium .hx-ap-showcase-inner,
+.hx-about-premium .about-showcase-inner {
+    width: 100%;
+    max-width: 1264px;
+    height: clamp(280px, 43vw, 610px);
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 3px;
+}
+
+.hx-about-premium .about-showcase-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: none;
+    filter: saturate(.65) contrast(1.03);
+}
+
+.hx-about-premium .about-showcase-caption {
+    position: static;
+    max-width: 1264px;
+    margin: 18px auto 0;
+    text-align: right;
+    color: #bcbcbc;
+    font-size: 10px;
+    letter-spacing: .15em;
+}
+
+/* 03 - Philosophy */
+
+.hx-about-premium .hx-ap-philosophy {
+    padding: var(--ap-space) 0 !important;
+    background: var(--ap-light);
+    color: #111;
+}
+
+.hx-about-premium .philosophy-headline {
+    max-width: 1100px;
+    font-size: clamp(2rem, 4.4vw, 4rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.hx-about-premium .hx-ap-philosophy .grid {
+    grid-template-columns: .65fr 1.35fr;
+    gap: 40px;
+    margin-top: 48px !important;
+    padding-top: 32px;
+    border-top: 1px solid #ccc;
+}
+
+.hx-about-premium .hx-ap-philosophy .body-large {
+    color: #505050;
+}
+
+/* 04 - Statistics */
+
+.hx-about-premium .hx-ap-stats {
+    background: #111;
+    padding: 54px 0;
+}
+
+.hx-about-premium .hx-ap-stats .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+}
+
+.hx-about-premium .hx-ap-stats .stat-item {
+    text-align: left;
+    padding: 24px;
+    border-left: 1px solid #333;
+}
+
+.hx-about-premium .hx-ap-stats .stat-item:first-child {
+    border-left: 0;
+    padding-left: 0;
+}
+
+.hx-about-premium .hx-ap-stats h3 {
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.06em;
+    margin-bottom: 14px;
+}
+
+.hx-about-premium .hx-ap-stats p {
+    font-size: 12px;
+    color: #bcbcbc;
+    line-height: 1.5;
+    letter-spacing: .03em;
+}
+
+/* 05 - Methodology */
+
+.hx-about-premium .hx-ap-approach {
+    background: #fff;
+    color: #111;
+    padding: var(--ap-space) 0 !important;
+}
+
+.hx-about-premium .hx-ap-approach .grid {
+    grid-template-columns: .85fr 1.15fr;
+    gap: clamp(32px, 7vw, 100px) !important;
+}
+
+.hx-about-premium .hx-ap-approach .body-large,
+.hx-about-premium .hx-ap-approach .approach-desc {
+    color: #555;
+}
+
+.hx-about-premium .approach-list {
+    border-top: 1px solid #ccc;
+}
+
+.hx-about-premium .approach-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 20px;
+    padding: 30px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.hx-about-premium .approach-num {
+    font-size: 13px;
+    font-weight: 600;
+    color: #777;
+}
+
+.hx-about-premium .approach-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    letter-spacing: -.04em;
+    margin-bottom: 12px;
+}
+
+.hx-about-premium .approach-desc {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* 06 - Leadership */
+
+.hx-about-premium .hx-ap-team {
+    background: var(--ap-dark);
+    padding: var(--ap-space) 0 !important;
+}
+
+.hx-about-premium .hx-ap-team .grid {
+    margin-bottom: 36px !important;
+}
+
+.hx-about-premium .team-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 30px);
+    margin-top: 0;
+}
+
+.hx-about-premium .team-member {
+    min-width: 0;
+}
+
+.hx-about-premium .team-img-wrapper {
+    aspect-ratio: 4/5;
+    border-radius: 2px;
+    margin-bottom: 0;
+    background: #1b1b1b;
+}
+
+.hx-about-premium .team-img {
+    filter: grayscale(100%);
+    object-position: center 35%;
+}
+
+.hx-about-premium .team-info {
+    padding: 20px 0;
+    border-bottom: 1px solid #333;
+}
+
+.hx-about-premium .team-name {
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    text-transform: none;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    margin-bottom: 7px;
+}
+
+.hx-about-premium .team-role {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* 07 - Culture */
+
+.hx-about-premium .hx-ap-culture {
+    background: var(--ap-light);
+    color: #111;
+    padding: var(--ap-space) 0 !important;
+}
+
+.hx-about-premium .culture-grid {
+    grid-template-columns: 1.05fr .95fr;
+    gap: clamp(32px, 6vw, 90px);
+}
+
+.hx-about-premium .culture-img {
+    aspect-ratio: 5/6;
+    max-height: 620px;
+    border-radius: 3px;
+    object-fit: cover;
+    filter: saturate(.65);
+}
+
+.hx-about-premium .hx-ap-culture .body-large {
+    color: #555;
+}
+
+.hx-about-premium .hx-ap-culture .deliverables {
+    display: block;
+    list-style: none;
+}
+
+.hx-about-premium .hx-ap-culture .deliverables li {
+    padding: 14px 0;
+    border-bottom: 1px solid #ccc;
+    font-size: 14px;
+    color: #333;
+}
+
+/* 08 - Closing CTA */
+
+.hx-about-premium .hx-ap-cta {
+    background: #111;
+    padding: var(--ap-space) 0 !important;
+    text-align: center;
+}
+
+.hx-about-premium .hx-ap-cta .huge-text {
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    font-weight: 800;
+}
+
+.hx-about-premium .hx-ap-cta .btn {
+    min-height: 50px;
+}
+
+/* Keep content readable without animation scripts */
+
+.hx-about-premium section .fade-up,
+.hx-about-premium section .img-reveal,
+.hx-about-premium section .text-reveal,
+.hx-about-premium section .text-reveal span {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+}
+
+.hx-about-premium section .img-reveal::after,
+.hx-about-premium section .img-reveal::before {
+    display: none;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    .hx-about-premium .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 30px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .hx-about-premium {
+        --ap-space: 56px;
+    }
+
+    .hx-about-premium .hx-ap-hero {
+        padding-top: calc(var(--nav-height, 80px) + 40px);
+        padding-bottom: 32px;
+    }
+
+    .hx-about-premium .hx-ap-hero .grid,
+    .hx-about-premium .hx-ap-philosophy .grid,
+    .hx-about-premium .hx-ap-approach .grid,
+    .hx-about-premium .culture-grid,
+    .hx-about-premium .hx-ap-team .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px !important;
+    }
+
+    .hx-about-premium .hx-ap-hero h1.huge-text {
+        font-size: clamp(2.8rem, 11vw, 4.5rem);
+    }
+
+    .hx-about-premium .about-showcase-inner {
+        height: clamp(220px, 65vw, 380px);
+    }
+
+    .hx-about-premium .about-showcase-caption {
+        text-align: left;
+        font-size: 9px;
+    }
+
+    .hx-about-premium .hx-ap-stats .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hx-about-premium .hx-ap-stats .stat-item {
+        padding: 22px 12px;
+        border: 0;
+        border-bottom: 1px solid #333;
+    }
+
+    .hx-about-premium .hx-ap-stats .stat-item:first-child {
+        padding-left: 12px;
+    }
+
+    .hx-about-premium .hx-ap-stats h3 {
+        font-size: 2.8rem;
+    }
+
+    .hx-about-premium .approach-sticky {
+        position: static;
+    }
+
+    .hx-about-premium .approach-row {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    .hx-about-premium .hx-ap-team .grid > div {
+        text-align: left !important;
+    }
+
+    .hx-about-premium .team-grid {
+        gap: 24px 14px;
+    }
+
+    .hx-about-premium .team-role {
+        font-size: 12px;
+    }
+
+    .hx-about-premium .culture-img {
+        aspect-ratio: 5/4;
+    }
+
+    .hx-about-premium .hx-ap-cta .huge-text {
+        font-size: clamp(2rem, 8vw, 3.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hx-about-premium section *,
+    .hx-about-premium section *::before,
+    .hx-about-premium section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

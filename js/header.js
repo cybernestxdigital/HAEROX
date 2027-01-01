@@ -152,7 +152,18 @@
     select(desktop.matches ? 0 : -1);
     close(true);
 
-    label.addEventListener('click', toggleMenu);
+    label.addEventListener('click', event => {
+        if (desktop.matches) {
+            event.preventDefault();
+            window.location.assign('services.html');
+        } else toggleMenu(event);
+    });
+    services.addEventListener('pointerenter', () => {
+        if (desktop.matches && hover.matches && !opened) open();
+    });
+    services.addEventListener('pointerleave', () => {
+        if (desktop.matches && hover.matches && opened) close();
+    });
     toggle.addEventListener('click', toggleMenu);
 
     categories.forEach((button, index) => {

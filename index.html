@@ -58,8 +58,9 @@
 <script src="js/preloader.js?v=1"></script>
 <link rel="stylesheet" href="css/site-enhancements.css?v=1">
 <script src="js/scroll-progress.js?v=1" defer></script>
+  <link rel="stylesheet" href="css/premium-experience.css?v=38">
 </head>
-<body>
+<body data-hx-page="index">
 <div id="hx-preloader" aria-hidden="true">
     <video id="hx-preloader-video"
            autoplay muted playsinline
@@ -165,19 +166,18 @@
 
   <!-- Hero Section -->
   <section class="hero theme-dark">
+    <div class="hx-v3-scene" aria-hidden="true"><svg class="hx-v3-waves" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none" stroke="#c8c8c8" stroke-width="0.7"><path d="M0 35 Q240 180 500 115 T1000 35" opacity="0.65"/><path d="M0 48 Q240 188 500 123 T1000 48" opacity="0.61"/><path d="M0 61 Q240 196 500 131 T1000 61" opacity="0.58"/><path d="M0 74 Q240 204 500 139 T1000 74" opacity="0.55"/><path d="M0 87 Q240 212 500 147 T1000 87" opacity="0.51"/><path d="M0 100 Q240 220 500 155 T1000 100" opacity="0.47"/><path d="M0 113 Q240 228 500 163 T1000 113" opacity="0.44"/><path d="M0 126 Q240 236 500 171 T1000 126" opacity="0.41"/><path d="M0 139 Q240 244 500 179 T1000 139" opacity="0.37"/><path d="M0 152 Q240 252 500 187 T1000 152" opacity="0.33"/><path d="M0 165 Q240 260 500 195 T1000 165" opacity="0.30"/><path d="M0 178 Q240 268 500 203 T1000 178" opacity="0.27"/></svg><div class="hx-v3-orbit"></div></div>
     <div class="container grid grid-2" style="align-items: center;">
-      <div class="hero-content">
+      <div class="hero-content"><p class="hx-v2-label">HAEROX / CREATIVE &amp; DIGITAL AGENCY</p>
         <h1 class="huge-text text-reveal active">
-          <span>WE BUILD</span><br>
-          <span>BRANDS THAT</span><br>
-          <span>MOVE PEOPLE.</span>
+          <span>WE BUILD BRANDS</span><br>
+          <span>THAT MOVE PEOPLE.</span>
         </h1>
         <p class="body-large fade-up delay-200">
           HAEROX is a global creative and digital agency. We turn ideas into brands, experiences, and digital products that people remember.
         </p>
         <div class="hero-btns fade-up delay-300">
           <a href="portfolio.html" class="btn">Explore Our Work</a>
-          <a href="contact.html" class="btn btn-outline">Let's Talk</a>
         </div>
       </div>
       <div class="hero-bg-framed img-reveal delay-200">
@@ -200,30 +200,38 @@
   <section class="services theme-light">
     <div class="container">
       <h2 class="section-title fade-up">OUR EXPERTISE</h2>
-      <div class="service-list fade-up delay-100">
+      <div class="service-list fade-up delay-100 hx-v2-service-cards">
         <a href="brand-management.html" class="service-item">
+          <img class="hx-v2-service-image" src="images/services/brand.jpg" alt="" loading="lazy">
           <div class="service-num">01</div>
+          <svg class="hx-v3-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 3l9 17H3Z M8 20l4-8 4 8"/></svg>
           <h3 class="service-title">Brand Management</h3>
           <p class="service-desc">Strategic branding, distinctive identities and cohesive design.</p>
           <div class="service-arrow">&#8600;</div>
         </a>
 
         <a href="creative-production.html" class="service-item">
+          <img class="hx-v2-service-image" src="images/services/content.jpg" alt="" loading="lazy">
           <div class="service-num">02</div>
+          <svg class="hx-v3-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg>
           <h3 class="service-title">Creative Production</h3>
           <p class="service-desc">Visual storytelling through graphic design, photography and video production.</p>
           <div class="service-arrow">&#8600;</div>
         </a>
 
         <a href="ai-automation.html" class="service-item">
+          <img class="hx-v2-service-image" src="images/services/web.jpg" alt="" loading="lazy">
           <div class="service-num">03</div>
+          <svg class="hx-v3-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
           <h3 class="service-title">Artificial Intelligence &amp; Automation</h3>
           <p class="service-desc">Intelligent agents, automated workflows and AI-powered video content.</p>
           <div class="service-arrow">&#8600;</div>
         </a>
 
         <a href="digital-marketing.html" class="service-item">
+          <img class="hx-v2-service-image" src="images/services/marketing.jpg" alt="" loading="lazy">
           <div class="service-num">04</div>
+          <svg class="hx-v3-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 16l5-6 4 3 6-8m-5 0h5v5"/></svg>
           <h3 class="service-title">Digital Marketing</h3>
           <p class="service-desc">Integrated digital campaigns designed around visibility, engagement and business growth.</p>
           <div class="service-arrow">&#8600;</div>
@@ -239,7 +247,7 @@
   <section class="portfolio theme-dark">
     <div class="container">
       <h2 class="section-title fade-up">SELECTED WORK</h2>
-      
+
       <div class="portfolio-grid">
 
         <a href="portfolio.html" class="portfolio-item img-reveal delay-100">
@@ -287,7 +295,7 @@
         </a>
 
       </div>
-      
+
       <div class="fade-up delay-200" style="margin-top: 4rem; text-align: center;">
         <a href="portfolio.html" class="btn">View Full Portfolio</a>
       </div>
@@ -408,8 +416,8 @@
             <li><a href="about.html">About</a></li>
             <li><a href="blog.html">Blog</a></li>
       <li><a href="contact.html">Contact</a></li>
-            <li><a href="branding-agency-delhi-ncr.html">Choosing an Agency</a></li>
-            <li><a href="creative-agency-costs-india.html">Agency Costs Guide</a></li>
+
+
           </ul>
         </div>
         <div class="footer-links">
@@ -445,6 +453,7 @@
 
 
   <script src="js/script.js?v=11"></script>
-  <script src="js/header.js?v=5"></script>
+  <script src="js/header.js?v=7"></script>
+  <script src="js/premium-experience.js?v=39" defer></script>
 </body>
 </html>
