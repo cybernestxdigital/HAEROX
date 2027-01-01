@@ -2,116 +2,99 @@
     "use strict";
 
     var root = document.documentElement;
+    var skip = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    if (window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-    }
-
-    root.classList.add("hx-loading");
+    try {
+        if (sessionStorage.getItem("hx-loader-v40")) {
+            skip = true;
+        }
+        sessionStorage.setItem("hx-loader-v40", "1");
+    } catch (e) {}
 
     var finished = false;
-    var pageReady = document.readyState === "complete";
-    var videoEnded = false;
-    var video;
-    var loader;
+    var timer;
 
-    function dismiss(immediate) {
+    function cleanup() {
+        root.classList.remove("hx-loading");
+
+        var video = document.getElementById(
+            "hx-preloader-video"
+        );
+        var loader = document.getElementById(
+            "hx-preloader"
+        );
+
+        if (video) video.pause();
+        if (loader) loader.remove();
+    }
+
+    function dismiss() {
         if (finished) return;
         finished = true;
-        clearTimeout(safetyTimer);
+        clearTimeout(timer);
 
-        loader = document.getElementById("hx-preloader");
-        video = document.getElementById("hx-preloader-video");
+        var loader = document.getElementById(
+            "hx-preloader"
+        );
 
-        function cleanup() {
-            if (video) video.pause();
-            root.classList.remove("hx-loading");
-            if (loader) loader.remove();
-        }
-
-        if (loader && !immediate) {
+        if (loader && !skip) {
             loader.classList.add("hx-exit");
-            setTimeout(cleanup, 300);
+            setTimeout(cleanup, 120);
         } else {
             cleanup();
         }
     }
 
-    var safetyTimer = setTimeout(function () {
-        dismiss(false);
-    }, 2500);
-
-    function checkReady() {
-        if (pageReady && videoEnded) {
-            dismiss(false);
-        }
+    if (!skip) {
+        root.classList.add("hx-loading");
+        timer = setTimeout(dismiss, 580);
     }
 
-    window.addEventListener("load", function () {
-        pageReady = true;
-        checkReady();
-    }, { once: true });
-
-    function initialize() {
-        loader = document.getElementById("hx-preloader");
-        video = document.getElementById("hx-preloader-video");
-
-        if (finished) {
-            if (video) video.pause();
-            if (loader) loader.remove();
+    function init() {
+        if (skip || finished) {
+            cleanup();
             return;
         }
 
-        if (!loader || !video) {
-            dismiss(true);
+        var video = document.getElementById(
+            "hx-preloader-video"
+        );
+
+        if (!video) {
+            dismiss();
             return;
         }
 
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
+        video.addEventListener("ended", dismiss, {
+            once: true
+        });
 
-        video.addEventListener("ended", function () {
-            videoEnded = true;
-            checkReady();
-        }, { once: true });
+        video.addEventListener("error", dismiss, {
+            once: true
+        });
 
-        video.addEventListener("error", function () {
-            dismiss(true);
-        }, { once: true });
+        var playback = video.play();
 
-        var source = video.querySelector("source");
-
-        if (source) {
-            source.addEventListener("error", function () {
-                dismiss(true);
-            }, { once: true });
-        }
-
-        if (video.ended) {
-            videoEnded = true;
-            checkReady();
-        } else {
-            var playback = video.play();
-
-            if (playback && playback.catch) {
-                playback.catch(function () {
-                    dismiss(true);
-                });
-            }
+        if (playback && playback.catch) {
+            playback.catch(dismiss);
         }
     }
 
     if (document.readyState === "loading") {
         document.addEventListener(
-            "DOMContentLoaded", initialize, { once: true }
+            "DOMContentLoaded", init, {once:true}
         );
     } else {
-        initialize();
+        init();
     }
 
-    window.addEventListener("pageshow", function (event) {
-        if (event.persisted) dismiss(true);
+    window.addEventListener("pageshow", function(e) {
+        if (e.persisted) {
+            clearTimeout(timer);
+            finished = true;
+            cleanup();
+        }
     });
 })();

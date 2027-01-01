@@ -1,15 +1,9 @@
-/* HAEROX - Lightweight Premium Interactions */
-
+/* HAEROX V4.0 - Lightweight repeatable animations */
 (function () {
     "use strict";
 
-    function initPremiumExperience() {
-        if (
-            window.matchMedia &&
-            window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches
-        ) {
+    function init() {
+        if (!document.body.hasAttribute("data-hx-page")) {
             return;
         }
 
@@ -17,97 +11,11 @@
             return;
         }
 
-        const selectors = [
-            ".portfolio-item",
-            ".blog-card",
-            ".team-member",
-            ".approach-row",
-            ".hx-sp-step",
-            ".hx-sp-benefit"
-        ].join(",");
-
-        const elements = document.querySelectorAll(selectors);
-
-        const observer = new IntersectionObserver(
-            function (entries) {
-                entries.forEach(function (entry) {
-                    if (!entry.isIntersecting) return;
-
-                    const element = entry.target;
-
-                    if (
-                        !element.matches(
-                            ".fade-up, .img-reveal, .text-reveal"
-                        )
-                    ) {
-                        element.classList.add("hx-premium-enter");
-                    }
-
-                    observer.unobserve(element);
-                });
-            },
-            {
-                threshold: 0.12
-            }
-        );
-
-        elements.forEach(function (element) {
-            observer.observe(element);
-        });
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initPremiumExperience,
-            { once: true }
-        );
-    } else {
-        initPremiumExperience();
-    }
-})();
-
-/* V3 spotlight enhancement; no content or form changes. */
-(function(){
-  function init(){
-    if(!document.body.hasAttribute('data-hx-page') || !window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.service-item,.portfolio-item,.journal-card,.hx-sp-benefit,.hx-sp-step,.testimonial-card,.contact-card').forEach(function(el){
-      el.classList.add('hx-v3-spot');
-      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--hx-x',(e.clientX-r.left)+'px');el.style.setProperty('--hx-y',(e.clientY-r.top)+'px');},{passive:true});
-    });
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-
-
-
-
-
-/* V3.6 - Repeatable scroll and navigation */
-
-(function () {
-    "use strict";
-
-    function initScroll() {
-        if (!document.body.hasAttribute("data-hx-page")) return;
-        if (!("IntersectionObserver" in window)) return;
-
         if (window.matchMedia(
             "(prefers-reduced-motion: reduce)"
-        ).matches) return;
-
-        var lastY = window.scrollY;
-        var direction = "down";
-
-        window.addEventListener("scroll", function () {
-            var currentY = window.scrollY;
-
-            if (currentY !== lastY) {
-                direction = currentY > lastY ? "down" : "up";
-            }
-
-            lastY = currentY;
-        }, {passive:true});
+        ).matches) {
+            return;
+        }
 
         var selectors = [
             "section .section-title",
@@ -135,8 +43,8 @@
         ].join(",");
 
         var observer = new IntersectionObserver(
-            function (entries) {
-                entries.forEach(function (entry) {
+            function(entries) {
+                entries.forEach(function(entry) {
                     var el = entry.target;
 
                     if (entry.isIntersecting) {
@@ -146,7 +54,7 @@
 
                         el.classList.toggle(
                             "hx36-from-top",
-                            direction === "up"
+                            entry.boundingClientRect.top < 0
                         );
 
                         el.classList.add("hx36-visible");
@@ -161,56 +69,28 @@
             }
         );
 
-        var counters = new WeakMap();
-        var elements = Array.from(
-            document.querySelectorAll(selectors)
-        );
+        document.querySelectorAll(selectors)
+            .forEach(function(el) {
+                if (el.closest(
+                    ".hero,.about-hero,header,footer," +
+                    "form,dialog,#hx-preloader"
+                )) return;
 
-        elements.forEach(function (el) {
-            if (el.closest(
-                ".hero,.about-hero,header,footer," +
-                "form,dialog,#hx-preloader"
-            )) return;
+                if (el.parentElement &&
+                    el.parentElement.closest(
+                        ".hx36-reveal"
+                    )) return;
 
-            if (!el.getClientRects().length) return;
-
-            var parent = el.parentElement;
-
-            if (parent && parent.closest(
-                ".hx36-reveal"
-            )) return;
-
-            el.classList.add("hx36-reveal");
-
-            if (el.matches(
-                "img,.about-showcase-inner"
-            )) {
-                el.classList.add("hx36-image");
-            }
-
-            var index = counters.get(parent) || 0;
-            counters.set(parent,index + 1);
-
-            el.style.setProperty(
-                "--hx36-delay",
-                Math.min(index * 65,195) + "ms"
-            );
-
-            observer.observe(el);
-        });
-    }
-
-    function init() {
-        initScroll();
+                el.classList.add("hx36-reveal");
+                observer.observe(el);
+            });
     }
 
     if (document.readyState === "loading") {
         document.addEventListener(
-            "DOMContentLoaded",init,{once:true}
+            "DOMContentLoaded", init, {once:true}
         );
     } else {
         init();
     }
 })();
-
-/* END V3.6 */

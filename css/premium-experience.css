@@ -1994,3 +1994,131 @@ body[data-hx-page] footer .footer-bottom {
 }
 
 /* END V3.8 */
+
+/* === HAEROX V3.9 PERFORMANCE === */
+
+@keyframes hx39-enter-up {
+    from {
+        opacity: .65;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hx39-enter-down {
+    from {
+        opacity: .65;
+        transform: translateY(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body[data-hx-page] .hx36-visible {
+    animation-duration: .42s !important;
+    animation-delay: 0s !important;
+    animation-timing-function: ease-out !important;
+}
+
+body[data-hx-page] .hx-v3-waves,
+body[data-hx-page] .hx-v3-waves *,
+body[data-hx-page] .hx-v3-eclipse,
+body[data-hx-page] .hx-v3-eclipse * {
+    animation: none !important;
+}
+
+body[data-hx-page] .hx-v3-waves {
+    pointer-events: none;
+}
+
+body[data-hx-page] .btn,
+body[data-hx-page] .filter-btn {
+    transition:
+        background-color .18s ease,
+        color .18s ease,
+        border-color .18s ease,
+        transform .18s ease !important;
+}
+
+body[data-hx-page] .portfolio-img,
+body[data-hx-page] .team-img {
+    transition: transform .3s ease,
+                filter .25s ease !important;
+}
+
+body[data-hx-page] .portfolio-item,
+body[data-hx-page] .team-member,
+body[data-hx-page] .blog-card {
+    transition-property: transform, opacity,
+                         border-color, background-color !important;
+    transition-duration: .25s !important;
+}
+
+@media (max-width: 900px) {
+    body[data-hx-page] .hx36-visible {
+        animation-duration: .32s !important;
+    }
+
+    body[data-hx-page] .hx-v3-waves,
+    body[data-hx-page] .hx-v3-eclipse {
+        filter: none !important;
+        backdrop-filter: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-hx-page] .hx36-visible {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* === END HAEROX V3.9 PERFORMANCE === */
+
+/* === HAEROX V4.0 PERFORMANCE FINAL === */
+
+@keyframes hx40-up {
+    from { opacity: .78; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hx40-down {
+    from { opacity: .78; translate: 0 -10px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+body[data-hx-page] .hx36-reveal.hx36-visible {
+    animation: hx40-up .36s ease-out 0s both !important;
+}
+
+body[data-hx-page] .hx36-reveal.hx36-from-top.hx36-visible {
+    animation-name: hx40-down !important;
+}
+
+body[data-hx-page] .hx36-reveal:focus-within {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+}
+
+@media (max-width: 900px) {
+    body[data-hx-page] .hx36-reveal.hx36-visible {
+        animation-duration: .28s !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-hx-page] .hx36-reveal.hx36-visible {
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+    }
+}
+
+/* === END HAEROX V4.0 === */

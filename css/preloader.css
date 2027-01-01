@@ -14,8 +14,8 @@ html.hx-loading #hx-preloader {
     background: #000;
     opacity: 1;
     overflow: hidden;
-    transition: opacity 280ms ease;
-    animation: hx-loader-failsafe 3.5s forwards;
+    transition: opacity 120ms ease;
+    animation: hx-loader-failsafe .9s forwards;
 }
 
 #hx-preloader-video {
