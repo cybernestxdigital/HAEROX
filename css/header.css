@@ -602,3 +602,9 @@
     font-weight: 700;
     letter-spacing: 0.025em;
 }
+/* HAEROX stable desktop navigation */
+@media (min-width: 901px) {
+ .hx-header .hx-service-trigger { position: relative; z-index: 2; }
+ .hx-header .hx-service-label { position: relative; pointer-events: auto; padding: 12px 0; }
+ .hx-header .hx-mega { top: calc(100% - 1px); z-index: 1; }
+}

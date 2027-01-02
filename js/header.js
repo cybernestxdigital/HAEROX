@@ -18,6 +18,7 @@
     let opened = false;
     let selected = -1;
     let closeTimer;
+    let hoverTimer;
     let frame;
 
     const mobileBrand = document.createElement('div');
@@ -101,6 +102,7 @@
 
     function open() {
         clearTimeout(closeTimer);
+        clearTimeout(hoverTimer);
         cancelAnimationFrame(frame);
 
         select(desktop.matches ? 0 : -1);
@@ -110,7 +112,7 @@
         menu.inert = false;
         syncExpanded(true);
 
-        void menu.offsetWidth;
+        menu.classList.add('is-open');
 
         frame = requestAnimationFrame(() => {
             if (opened) menu.classList.add('is-open');
@@ -119,6 +121,7 @@
 
     function close(immediate = false) {
         clearTimeout(closeTimer);
+        clearTimeout(hoverTimer);
         cancelAnimationFrame(frame);
 
         opened = false;
@@ -159,12 +162,26 @@
         } else toggleMenu(event);
     });
     services.addEventListener('pointerenter', () => {
+        clearTimeout(hoverTimer);
         if (desktop.matches && hover.matches && !opened) open();
     });
     services.addEventListener('pointerleave', () => {
-        if (desktop.matches && hover.matches && opened) close();
+        if (desktop.matches && hover.matches && opened) {
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(() => {
+                if (!services.matches(':hover') && !menu.matches(':hover')) close();
+            }, 350);
+        }
     });
+    menu.addEventListener('pointerenter', () => clearTimeout(hoverTimer));
     toggle.addEventListener('click', toggleMenu);
+    label.addEventListener('keydown', event => {
+        if (desktop.matches && event.key === 'ArrowDown') {
+            event.preventDefault();
+            if (!opened) open();
+            categories[0].focus();
+        }
+    });
 
     categories.forEach((button, index) => {
         button.addEventListener('pointerenter', () => {
